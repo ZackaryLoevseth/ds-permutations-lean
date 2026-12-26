@@ -1,0 +1,14 @@
+DS.Theorem_1 : ∀ (k : ℕ),
+  (∀ L ∈ Finset.Icc (k + 1) (DS.lam (k + 1)), 0 < DS.A (k + 1) L) ∧
+    (∀ (n : ℕ), 1 ≤ n → DS.a n k = ∑ L ∈ Finset.Icc (k + 1) (DS.lam (k + 1)), DS.A (k + 1) L * (n - 1).choose (L - 1)) ∧
+      ∃ P, P.natDegree = DS.lam (k + 1) - 1 ∧ ∀ (n : ℕ), 1 ≤ n → Polynomial.eval (↑n) P = ↑(DS.a n k)
+DS.Theorem_2a : ∀ (K : Type u_1) [inst : Field K] [CharZero K],
+  AlgebraicIndependent (Polynomial (Polynomial K)) fun b => (DS.dx K)^[b.1] ((DS.dq K)^[b.2] (DS.F K))
+DS.Theorem_3 : ∃ c C,
+  0 < c ∧
+    c < C ∧ ∀ (n : ℕ), 2 ≤ n → (c * ↑n / Real.log ↑n) ^ n ≤ ↑(DS.aTot n) ∧ ↑(DS.aTot n) ≤ (C * ↑n / Real.log ↑n) ^ n
+@DS.lam_isGreatest : ∀ {r : ℕ}, 1 ≤ r → IsGreatest {M | ∃ u, DS.IsDS u M} (DS.lam r)
+'DS.Theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DS.Theorem_2a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DS.Theorem_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DS.lam_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]
