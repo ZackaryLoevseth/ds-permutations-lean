@@ -1,4 +1,8 @@
-import DS.Defs
+module
+
+public import DS.Defs
+
+@[expose] public section
 
 namespace DS
 
@@ -8,13 +12,14 @@ namespace DS
 `σ i < σ j < σ (i+1) < σ (j+1)`. -/
 def Contains1324 {n : ℕ} (σ : Equiv.Perm (Fin n)) : Prop :=
   ∃ (i j : ℕ) (hij : i + 1 < j) (hj : j + 1 < n),
-    σ ⟨i, by omega⟩ < σ ⟨j, by omega⟩ ∧ σ ⟨j, by omega⟩ < σ ⟨i + 1, by omega⟩ ∧
-      σ ⟨i + 1, by omega⟩ < σ ⟨j + 1, hj⟩
+    σ ⟨i, Nat.lt_of_succ_lt (hij.trans (Nat.lt_of_succ_lt hj))⟩ < σ ⟨j, Nat.lt_of_succ_lt hj⟩ ∧
+      σ ⟨j, Nat.lt_of_succ_lt hj⟩ < σ ⟨i + 1, hij.trans (Nat.lt_of_succ_lt hj)⟩ ∧
+      σ ⟨i + 1, hij.trans (Nat.lt_of_succ_lt hj)⟩ < σ ⟨j + 1, hj⟩
 
 open Classical in
 /-- The set of descents (positions counted from 0). -/
 noncomputable def Des {n : ℕ} (σ : Equiv.Perm (Fin n)) : Finset ℕ :=
-  (Finset.range (n - 1)).filter fun i => ∃ h : i + 1 < n, σ ⟨i + 1, h⟩ < σ ⟨i, by omega⟩
+  (Finset.range (n - 1)).filter fun i => ∃ h : i + 1 < n, σ ⟨i + 1, h⟩ < σ ⟨i, Nat.lt_of_succ_lt h⟩
 
 open Classical in
 /-- `a n k`: the number of permutations of `n` letters that avoid 13-24 and have `k` descents. -/

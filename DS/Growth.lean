@@ -1,5 +1,9 @@
-import DS.Lower
-import DS.Main
+module
+
+public import DS.Lower
+public import DS.Main
+
+@[expose] public section
 
 open Filter Topology
 

@@ -1,6 +1,10 @@
-import DS.Growth
-import DS.Degree
-import DS.Rate
+module
+
+public import DS.Growth
+public import DS.Degree
+public import DS.Rate
+
+@[expose] public section
 
 /-!
 # Permutations avoiding 13-24: the statements

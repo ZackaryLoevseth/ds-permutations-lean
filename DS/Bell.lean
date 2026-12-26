@@ -1,4 +1,8 @@
-import DS.Count
+module
+
+public import DS.Count
+
+@[expose] public section
 
 namespace DS
 

@@ -1,4 +1,8 @@
-import DS.Statements
+module
+
+public import DS.Statements
+
+@[expose] public section
 
 /-! The statements in full and the axioms they rest on. -/
 

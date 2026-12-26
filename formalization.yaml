@@ -1,0 +1,180 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Permutations avoiding 13-24: Davenport-Schinzel degrees and algebraic independence"
+  description: >-
+    A permutation avoids the vincular pattern 13-24 if it has no two disjoint adjacent pairs, the first
+    to the left of the second, whose values interleave as smallest and third in the first pair and second
+    and largest in the second. This project proves that for fixed k the number of such permutations of n
+    letters with k descents is a polynomial in n whose degree is exactly one less than the largest length
+    of a Davenport-Schinzel sequence of order three over k+1 letters. In the basis of the binomials
+    (n-1 choose L-1) its coefficients are positive integers. Let F(x,q) be the generating function by
+    length and descents. The project proves that all mixed partial derivatives of F, of all orders, are
+    algebraically independent over the polynomials in x and q, for coefficients in any field of
+    characteristic zero. So F satisfies no nontrivial algebraic partial differential equation with
+    polynomial coefficients. It also proves that the number of all avoiders lies between (cn/log n)^n and (Cn/log n)^n for constants 0 < c < C, a
+    result of Zixuan He (2026), who has a sharper form. These are Theorems 1, 2(a) and 3 of the paper
+    https://hexagonmath.org/2612.08534.
+  authors:
+    - "Zackary Loevseth"
+  responsible_maintainers:
+    - "Zackary Loevseth"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05A05, 05A15, 05A16, 12H05]
+
+sources:
+  - title: "Permutations avoiding 13-24: Davenport-Schinzel degrees and differential transcendence"
+    authors:
+      - "Zackary Loevseth"
+    id: "https://hexagonmath.org/2612.08534"
+    type: paper
+    location: "Hexagon 2612.08534, version 1, December 2026"
+    relationship: formalizes
+    note: >-
+      The statements have the numbers of version 1. The paper is not peer reviewed. Its introduction
+      says what was known before.
+    license: "CC-BY-4.0"
+    author_endorsement: participated
+  - title: "The normalised growth curve for 13-24 avoidance"
+    authors:
+      - "Zixuan He"
+    id: "https://worldresearchstate.com/research/papers/WRS-P011052/v/1/"
+    type: paper
+    location: "Preprint WRS-P011052, version 1, 20 December 2026"
+    relationship: background
+    note: >-
+      Proves that the n-th root of the proportion of avoiders is (2+o(1))/log n. This is sharper than
+      Theorem 3 here, which has another, elementary proof.
+  - title: "Computing factorial growth rates for vincular permutation patterns"
+    authors:
+      - "Zixuan He"
+    id: "https://worldresearchstate.com/research/papers/WRS-P011071/v/1/"
+    type: paper
+    location: "Preprint WRS-P011071, version 1, 20 December 2026"
+    relationship: background
+    note: "Has Theorem 3 as a special case of a theorem on many vincular patterns."
+  - title: "New Wilf-equivalence results for vincular patterns"
+    authors:
+      - "Anisse Kasraoui"
+    id: "https://arxiv.org/abs/1201.4317"
+    type: paper
+    location: "European J. Combin. 34 (2013), 322-337, Theorem 1.8"
+    relationship: background
+    note: "Shows that the pattern 24-13 gives the same numbers. This is not formalized here."
+  - title: "Nonlinearity of Davenport-Schinzel sequences and of generalized path compression schemes"
+    authors:
+      - "Sergiu Hart"
+      - "Micha Sharir"
+    id: "https://doi.org/10.1007/BF02579170"
+    type: paper
+    location: "Combinatorica 6 (1986), 151-177"
+    relationship: background
+    note: >-
+      Shows that the largest length for order three grows faster than linearly, with the inverse Ackermann
+      function. The library proves only what it needs: the length divided by the number of letters tends
+      to infinity.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Combinatorics/Words/SequenceSaturation/Basic.lean"
+    relationship: independent
+    note: >-
+      Defines the generalized Davenport-Schinzel extremal function and proves that it is finite and
+      attained. The largest length used here is its case for the forbidden word ababa. It has no lower
+      bounds that grow faster than linearly, no permutations and no generating functions.
+
+status:
+  scope: >-
+    Formalized: Theorem 1, Theorem 2(a), for every field of characteristic zero, and Theorem 3 of the
+    paper. Not formalized: Theorem 2(b) and 2(c), on independence when q or x is a fixed transcendental
+    number; Corollary 4, that F(x,q) is not D-finite in x for real q > 0; Remark 5 on set partitions; the
+    known asymptotic formula for the length of Davenport-Schinzel sequences, so also the form of the
+    degree with the inverse Ackermann function; the statements for the pattern 24-13; He's constant 2;
+    the table of coefficients, which comes from the programs in the folder programs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.6 (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude wrote the Lean definitions, statements and proofs and the documentation, and ran Lean,
+        nanoda, con-ron and lake comparator in a cloud container. It also found the proof of Theorem 3
+        that is used here.
+      cost:
+        wall_time: "less than one day, 26 December 2026"
+        spend_usd: "subscription-based"
+        hardware: "cloud container with 4 CPU cores, no GPU"
+    - method: agent
+      models: ["GPT (OpenAI)", "Gemini (Google)"]
+      framework: "ChatGPT and Gemini"
+      tool_setup: >-
+        GPT found Theorem 1 and Theorem 2(a) with their first proofs. Gemini reviewed the written proofs
+        and compared the Lean statements with the paper.
+  spend_usd: "subscription-based"
+  notes: >-
+    The paper has a section on the use of AI tools that says who found and checked what. It begins: "I
+    designed the AI orchestration, including the instructions and verification steps used throughout the
+    research."
+
+fidelity:
+  divergences: >-
+    (1) Positions, values and letters are counted from 0. (2) Theorem 1 is split into the formula with
+    binomials and the statement on the degree; the paper names the coefficients A(k+1,L), the compared
+    statement says that such positive integers exist. (3) The paper has independence over the field
+    C(x,q). The Lean statement has it over the ring K[x][q] for every field K of characteristic zero,
+    which is the same by clearing denominators. (4) F is a power series in q whose coefficients are power
+    series in x. (5) For n = 0 the function a counts the empty permutation, but F leaves it out, as in the
+    paper. No other difference is known.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude (Anthropic)"
+    - "Gemini (Google)"
+  notes: >-
+    Claude and Gemini compared the Lean statements with those of the paper. No person has compared the
+    Lean code with the paper line by line.
+
+alignment:
+  namespace: "DS"
+  statements:
+    - source: "Section 1, the definition of the largest length of a Davenport-Schinzel sequence of order three"
+      lean: "DS.lam_largest"
+      module: "Solution"
+      status: "proved"
+      note: "The largest length exists and is attained."
+    - source: "Theorem 1, the formula"
+      lean: "DS.theorem_one_formula"
+      module: "Solution"
+      status: "proved"
+      note: "The coefficients are stated as existing positive integers."
+    - source: "Theorem 1, the degree"
+      lean: "DS.theorem_one_degree"
+      module: "Solution"
+      status: "proved"
+      note: "The same statement."
+    - source: "Theorem 2(a), how x, q and constants act"
+      lean: "DS.scalars"
+      module: "Solution"
+      status: "proved"
+      note: "Shows that the scalars in Theorem 2(a) are the usual ones."
+    - source: "Theorem 2(a)"
+      lean: "DS.theorem_two_a"
+      module: "Solution"
+      status: "proved"
+      note: "Over K[x][q] for every field K of characteristic zero."
+    - source: "Theorem 3"
+      lean: "DS.theorem_three"
+      module: "Solution"
+      status: "proved"
+      note: "The same statement."
+
+acknowledgements: >-
+  Lean 4 and Mathlib. No code was taken from the related formalization. The script scripts/verify-comparator.sh comes from the Palomar template.

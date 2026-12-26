@@ -1,5 +1,9 @@
-import DS.Longest
-import Mathlib.RingTheory.Polynomial.Pochhammer
+module
+
+public import DS.Longest
+public import Mathlib.RingTheory.Polynomial.Pochhammer
+
+@[expose] public section
 
 open Polynomial
 
