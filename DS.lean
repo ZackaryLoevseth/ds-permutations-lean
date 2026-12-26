@@ -1,1 +1,3 @@
-import DS.Statements
+module
+
+public import DS.Statements

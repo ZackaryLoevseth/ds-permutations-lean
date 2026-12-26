@@ -1,4 +1,8 @@
-import DS.Longest
+module
+
+public import DS.Longest
+
+@[expose] public section
 
 /-!
 `λ₃(r) / r → ∞` (Hart and Sharir 1986). The construction below is a variant of the usual one.

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DS.lam_largest",
+    "DS.theorem_one_formula",
+    "DS.theorem_one_degree",
+    "DS.scalars",
+    "DS.theorem_two_a",
+    "DS.theorem_three"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

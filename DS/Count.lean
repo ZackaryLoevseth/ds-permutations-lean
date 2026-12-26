@@ -1,4 +1,8 @@
-import DS.Words
+module
+
+public import DS.Words
+
+@[expose] public section
 
 namespace DS
 

@@ -1,4 +1,8 @@
-import DS.Bell
+module
+
+public import DS.Bell
+
+@[expose] public section
 
 open Filter Topology
 

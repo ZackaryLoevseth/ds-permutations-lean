@@ -4,7 +4,9 @@ Paper: Zackary Loevseth, *Permutations avoiding 13-24: Davenport-Schinzel degree
 
 Lean 4 with Mathlib (both v4.37.0-rc1). No `sorry`, no extra hypothesis. The only axioms are Lean's three standard ones (`propext`, `Classical.choice`, `Quot.sound`).
 
-Read `DS/Statements.lean` first: it holds the final statements and says where each definition is.
+Read `Challenge.lean` first: it holds the final statements and all definitions that they need, and imports only Mathlib. `Solution.lean` proves the same statements from the library `DS`. `scripts/verify-comparator.sh` compares the two files with `lake comparator`; GitHub runs it on every change. `formalization.yaml` describes the project for the [Palomar](https://palomar-registry.org/) registry.
+
+`DS/Statements.lean` has the statements once more in the library, with the coefficients A(r,L) of the paper by name.
 
 ## What is proved
 
@@ -50,7 +52,8 @@ lake build
 ```
 
 - `logs/axioms.txt`: the statements as Lean prints them, and their axioms.
-- `logs/second-check.sh`: exports the proofs and runs [nanoda](https://github.com/ammkrn/nanoda_lib), a checker written in Rust apart from Lean's kernel. It accepted all 28,538 declarations (`logs/nanoda.log`). Two controls were refused, as they should be: the axiom of choice not allowed, and the statements of two theorems swapped.
-- con-ron, a third checker that ships with this Lean version, accepts the same file (27,063 declarations) and refuses the swapped one.
+- `logs/second-check.sh`: exports the proofs and runs [nanoda](https://github.com/ammkrn/nanoda_lib), a checker written in Rust apart from Lean's kernel. It accepted all 28,537 declarations (`logs/nanoda.log`). Two controls were refused, as they should be: the axiom of choice not allowed, and the statements of two theorems swapped.
+- `logs/comparator.log`: `lake comparator` accepts `Solution.lean` for the statements in `Challenge.lean`, with Lean's kernel, nanoda and con-ron.
+- `logs/comparator-controls.log`: seven altered statement files are refused, and one with a changed comment is accepted.
 
 Licence: Apache 2.0.

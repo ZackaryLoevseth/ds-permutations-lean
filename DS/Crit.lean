@@ -1,4 +1,8 @@
-import DS.Nonvanish
+module
+
+public import DS.Nonvanish
+
+@[expose] public section
 
 open Filter Topology Polynomial
 

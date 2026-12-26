@@ -1,4 +1,8 @@
-import DS.Crit
+module
+
+public import DS.Crit
+
+@[expose] public section
 
 open Polynomial
 

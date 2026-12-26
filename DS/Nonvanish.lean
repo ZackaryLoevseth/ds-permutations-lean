@@ -1,4 +1,8 @@
-import DS.Defs
+module
+
+public import DS.Defs
+
+@[expose] public section
 
 open Filter Topology
 

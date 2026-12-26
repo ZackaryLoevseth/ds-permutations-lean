@@ -1,5 +1,9 @@
-import DS.Transfer
-import DS.Longest
+module
+
+public import DS.Transfer
+public import DS.Longest
+
+@[expose] public section
 
 open Filter Topology Polynomial
 
