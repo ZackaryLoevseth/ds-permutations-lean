@@ -33,6 +33,13 @@ Independence over K[x][q] is the same as independence over the field K(x,q): cle
 | `Count.lean`, `Bell.lean`, `Rate.lean` | Theorem 3 |
 | `Axioms.lean` | Prints the final statements and the axioms they rest on |
 
+## Programs for Section 5
+
+`programs/` has two C++ programs. They are not part of the Lean proofs.
+
+- `reduced_words.cpp` computes the numbers A(r,L) of the table: `g++ -O2 -std=c++17 reduced_words.cpp -o reduced_words`, then `./reduced_words 5 0`.
+- `count_avoiders.cpp` counts the avoiders one by one, by descents: `g++ -O2 -std=c++17 -pthread count_avoiders.cpp -o count_avoiders`, then `./count_avoiders 10`.
+
 ## Build and check
 
 ```
