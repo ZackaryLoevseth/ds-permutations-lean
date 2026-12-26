@@ -1,5 +1,7 @@
 # Lean proofs for "Permutations avoiding 13-24"
 
+Paper: Zackary Loevseth, *Permutations avoiding 13-24: Davenport-Schinzel degrees and differential transcendence*, [hexagon:2612.08534](https://hexagonmath.org/2612.08534).
+
 Lean 4 with Mathlib (both v4.37.0-rc1). No `sorry`, no extra hypothesis. The only axioms are Lean's three standard ones (`propext`, `Classical.choice`, `Quot.sound`).
 
 Read `DS/Statements.lean` first: it holds the final statements and says where each definition is.
