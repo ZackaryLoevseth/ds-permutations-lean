@@ -7,15 +7,16 @@ project:
     A permutation avoids the vincular pattern 13-24 if it has no two disjoint adjacent pairs, the first
     to the left of the second, whose values interleave as smallest and third in the first pair and second
     and largest in the second. This project proves that for fixed k the number of such permutations of n
-    letters with k descents is a polynomial in n whose degree is exactly one less than the largest length
-    of a Davenport-Schinzel sequence of order three over k+1 letters. In the basis of the binomials
-    (n-1 choose L-1) its coefficients are positive integers. Let F(x,q) be the generating function by
-    length and descents. The project proves that all mixed partial derivatives of F, of all orders, are
-    algebraically independent over the polynomials in x and q, for coefficients in any field of
-    characteristic zero. So F satisfies no nontrivial algebraic partial differential equation with
-    polynomial coefficients. It also proves that the number of all avoiders lies between (cn/log n)^n and (Cn/log n)^n for constants 0 < c < C, a
-    result of Zixuan He (2026), who has a sharper form. These are Theorems 1, 2(a) and 3 of the paper
-    https://hexagonmath.org/2612.08534.
+    letters with k descents is, for n at least 1, a polynomial in n whose degree is exactly one less than
+    the largest length of a Davenport-Schinzel sequence of order three over k+1 letters. As a combination
+    of the binomials (n-1 choose L-1) it has positive integer coefficients for L from k+1 to this largest
+    length, and no other terms. Let F(x,q) be the generating function by length and descents. The project
+    proves that F and all its partial derivatives, of all orders, are algebraically independent over the
+    polynomials in x and q, for coefficients in any field of characteristic zero. So F satisfies no
+    nontrivial algebraic partial differential equation with polynomial coefficients. It also proves that
+    the number of all avoiders of n letters lies between (cn/log n)^n and (Cn/log n)^n for all n at least
+    2, with constants 0 < c < C. This is a result of Zixuan He (2026), who has a sharper form. These are
+    Theorems 1, 2(a) and 3 of the paper https://hexagonmath.org/2612.08534.
   authors:
     - "Zackary Loevseth"
   responsible_maintainers:
@@ -89,11 +90,12 @@ related_formalizations:
 status:
   scope: >-
     Formalized: Theorem 1, Theorem 2(a), for every field of characteristic zero, and Theorem 3 of the
-    paper. Not formalized: Theorem 2(b) and 2(c), on independence when q or x is a fixed transcendental
-    number; Corollary 4, that F(x,q) is not D-finite in x for real q > 0; Remark 5 on set partitions; the
+    paper. Not formalized: Theorem 2(b), on the independence of the derivatives at a fixed transcendental
+    q; Theorem 2(c), on differential transcendence in q at a fixed transcendental x; Corollary 4, that F(x,q) is not D-finite in x for real q > 0; Remark 5 on set partitions; the
     known asymptotic formula for the length of Davenport-Schinzel sequences, so also the form of the
     degree with the inverse Ackermann function; the statements for the pattern 24-13; He's constant 2;
-    the table of coefficients, which comes from the programs in the folder programs.
+    the tables of the numbers of avoiders, of the
+    coefficients and of the largest lengths. The programs for the first two are in the folder programs.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -126,12 +128,18 @@ automation:
 fidelity:
   divergences: >-
     (1) Positions, values and letters are counted from 0. (2) Theorem 1 is split into the formula with
-    binomials and the statement on the degree; the paper names the coefficients A(k+1,L), the compared
-    statement says that such positive integers exist. (3) The paper has independence over the field
-    C(x,q). The Lean statement has it over the ring K[x][q] for every field K of characteristic zero,
-    which is the same by clearing denominators. (4) F is a power series in q whose coefficients are power
-    series in x. (5) For n = 0 the function a counts the empty permutation, but F leaves it out, as in the
-    paper. No other difference is known.
+    binomials and the statement on the degree, for a polynomial with rational coefficients. The paper
+    names the coefficients A(k+1,L); the compared statement says that such positive integers exist.
+    (3) The paper has independence over the field C(x,q). The Lean statement has it over the ring K[x][q],
+    which for a fixed field K is the same as over K(x,q), by clearing denominators. It is stated for every
+    field K of characteristic zero instead of the complex numbers only. (4) F is a power series in q whose
+    coefficients are power series in x, and polynomials in x and q are polynomials in q over K[x]. The
+    auxiliary statement DS.scalars says how they act. (5) For n = 0 the functions a and aTot count the
+    empty permutation, but F leaves it out, as in the paper. (6) The number of all avoiders is defined by
+    counting them, not as the sum over the number of descents. (7) A word of length M is given by the
+    first M values of a function on the natural numbers, and only the order three is defined. The largest
+    length is a supremum; DS.lam_largest shows that it is attained, for at least one letter. No other
+    difference is known.
 
 review:
   status: "agent-reviewed"
@@ -139,7 +147,8 @@ review:
     - "Claude (Anthropic)"
     - "Gemini (Google)"
   notes: >-
-    Claude and Gemini compared the Lean statements with those of the paper. No person has compared the
+    Claude and Gemini compared the Lean statements and this description with the paper. The copy that
+    Gemini was given had two deliberate errors, and it found both. No person has compared the
     Lean code with the paper line by line.
 
 alignment:
@@ -149,7 +158,7 @@ alignment:
       lean: "DS.lam_largest"
       module: "Solution"
       status: "proved"
-      note: "The largest length exists and is attained."
+      note: "The largest length exists and is attained, for at least one letter."
     - source: "Theorem 1, the formula"
       lean: "DS.theorem_one_formula"
       module: "Solution"
@@ -159,12 +168,12 @@ alignment:
       lean: "DS.theorem_one_degree"
       module: "Solution"
       status: "proved"
-      note: "The same statement."
-    - source: "Theorem 2(a), how x, q and constants act"
+      note: "The same statement, with a polynomial that has rational coefficients."
+    - source: "Auxiliary for Theorem 2(a), not a statement of the paper"
       lean: "DS.scalars"
       module: "Solution"
       status: "proved"
-      note: "Shows that the scalars in Theorem 2(a) are the usual ones."
+      note: "Shows how x, q and constants act on power series in Theorem 2(a)."
     - source: "Theorem 2(a)"
       lean: "DS.theorem_two_a"
       module: "Solution"
