@@ -35,3 +35,4 @@ b55e38a491ea63c8f3f9645b25e245847dede0a828031dcb318f155b4f5e393b  ./logs/second-
 0bc2bfa2d27e118212050aa8dd3f26f7f04058d663cbc15fb64cfd48e11715a5  ./programs/count_avoiders.cpp
 6d1ed50abfe856b96e7af5d9a2c07844176471fa06d4f7f3a61d46ba4edb1ab8  ./programs/reduced_words.cpp
 4fefa0e6c779448143b3164f56e96c3b6f719de67da335fa445127ab55f9b1e2  ./scripts/verify-comparator.sh
+1a3ae414fdf6bb41294fc8a256971219ee9882d03f60f5dc0e2661f6a0998e52  .github/workflows/palomar-full-preflight.yml
